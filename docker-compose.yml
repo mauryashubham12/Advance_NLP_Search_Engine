@@ -1,0 +1,21 @@
+services:
+  services:
+    app: # Streamlit UI -> http://localhost:8501
+      build: .
+      ports: [ "8501:8501" ]
+      environment:
+        SEARCH_DB_PATH: /data/search_engine.db
+        ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+        OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      volumes: [ "./data:/data" ]
+      restart: unless-stopped
+
+    api: # FastAPI -> http://localhost:8000/docs
+      build: .
+      command: uvicorn api:app --host 0.0.0.0 --port 8000
+      ports: [ "8000:8000" ]
+      environment:
+        SEARCH_DB_PATH: /data/search_engine.db
+      volumes: [ "./data:/data" ]
+      depends_on: [ app ]
+      restart: unless-stopped

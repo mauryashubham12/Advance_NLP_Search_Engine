@@ -1,0 +1,18 @@
+streamlit>=1.40
+sentence-transformers>=3.0
+transformers>=4.40
+torch
+scikit-learn
+pandas
+numpy
+faiss-cpu
+spacy>=3.7,<3.8
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+keybert
+pypdf
+python-docx
+requests
+beautifulsoup4
+SpeechRecognition
+fastapi
+uvicorn[standard]
